@@ -1,0 +1,112 @@
+{
+  "type": "intel",
+  "meta": {
+    "title": "当前有效情报",
+    "scan_interval": "每 2 小时自动扫描",
+    "updated": "11/22 06:07 · AI 34 条 · VPS/云 33 条 · 已归档 0 条",
+    "footer": "DEAL RADAR · 情报仅供参考，请以官方活动页为准"
+  },
+  "stats": [
+    { "label": "今日新增", "value": "80", "icon": "plus" },
+    { "label": "已验证最高价值", "value": "$150,000", "icon": "dollar" },
+    { "label": "14 天内截止", "value": "4", "icon": "clock" },
+    { "label": "已收藏 / 领取", "value": "0", "icon": "bookmark" }
+  ],
+  "spotlight": {
+    "title": "AWS Activate 最高 $200,000 初创额度",
+    "badge": "待核实",
+    "value": "$200,000",
+    "desc": "AWS Activate 面向初创企业，提供最高 $200,000 的云额度，是本批次中列出的最大额度项目之一。",
+    "source": "金额来自来源标注"
+  },
+  "filters": ["今日最新", "价值排行", "AI专区", "VPS / 云安区", "软件专区", "即将截止", "已结束档案", "我的收藏"],
+  "items": [
+    {
+      "category": "VPS · 云服务",
+      "tags": ["免费试用", "已验证"],
+      "title": "AWS Free Tier 新用户最高 $200 额度（6个月）",
+      "value": "$200",
+      "region": "全球",
+      "deadline": "未公布",
+      "verified_at": "11/22 06:09",
+      "desc": "新 AWS 账号注册即得 $100 额度，探索指定服务最多再得 $100，6 个月内使用；另有 30 多个服务的免费月度用量。",
+      "conditions": "仅限全新 AWS 客户，曾有账号者不符合；需绑卡验证；免费计划仅限部分服务，超额或开通付费服务会收费。",
+      "warning": "6 个月或额度用尽账号自动关闭；免费计划不包含全部服务，误开付费服务会产生账单；需主动升级为付费计划才会被收费。",
+      "status": "已领取",
+      "collected": false,
+      "url": "https://aws.amazon.com/free/"
+    },
+    {
+      "category": "VPS · 云服务",
+      "tags": ["免费试用", "已验证"],
+      "title": "Azure 免费账号：$200 额度（30天）+ 12个月免费服务",
+      "value": "$200",
+      "region": "全球",
+      "deadline": "未公布",
+      "verified_at": "11/22 06:09",
+      "desc": "新用户注册 Azure 即得 $200 信用额度（30 天内使用），并享 12 个月热门服务免费及 55+ 始终免费服务。",
+      "conditions": "仅限新用户；需信用卡验证。",
+      "warning": "30 天后未升级将停用；超出免费额度按用量计费。",
+      "status": "",
+      "collected": false,
+      "url": "https://azure.microsoft.com/free/"
+    },
+    {
+      "category": "VPS · 云服务",
+      "tags": ["免费试用"],
+      "title": "Google Cloud $300 新用户额度（90天）",
+      "value": "$300",
+      "region": "全球",
+      "deadline": "90 天内有效",
+      "verified_at": "11/22 06:00",
+      "desc": "GCP 新客户可获 $300 试用额度，90 天内使用，覆盖 20+ 常用产品。",
+      "conditions": "新客户；需信用卡。",
+      "status": "",
+      "collected": false,
+      "url": "https://cloud.google.com/free"
+    },
+    {
+      "category": "AI 模型",
+      "tags": ["免费试用", "已验证"],
+      "title": "OpenAI API 新账号 $5 试用额度",
+      "value": "$5",
+      "region": "全球",
+      "deadline": "未公布",
+      "verified_at": "11/22 05:40",
+      "desc": "OpenAI 平台新注册账号可获赠少量 API 试用额度，用于测试 GPT 系列模型。",
+      "conditions": "仅限新账号；部分地区不支持。",
+      "status": "",
+      "collected": false,
+      "url": "https://platform.openai.com/"
+    },
+    {
+      "category": "AI 模型",
+      "tags": ["待核实"],
+      "title": "Anthropic Claude API 试用额度",
+      "value": "$5",
+      "region": "全球",
+      "deadline": "未公布",
+      "verified_at": "待核实",
+      "desc": "Claude API 新用户可申请试用额度，具体金额与资格以官方为准。",
+      "conditions": "需企业 / 开发者账号，需审核。",
+      "warning": "金额与资格以官方活动页为准，本条目尚未核实。",
+      "status": "",
+      "collected": false,
+      "url": "https://www.anthropic.com/api"
+    },
+    {
+      "category": "软件 · 工具",
+      "tags": ["免费试用", "已验证"],
+      "title": "Notion Plus 教育版免费",
+      "value": "免费",
+      "region": "全球",
+      "deadline": "长期",
+      "verified_at": "11/22 06:02",
+      "desc": "在校师生用教育邮箱可免费获得 Notion Plus 个人版全部功能。",
+      "conditions": "需 .edu 教育邮箱验证。",
+      "status": "已收藏",
+      "collected": true,
+      "url": "https://www.notion.so/product/notion-for-education"
+    }
+  ]
+}

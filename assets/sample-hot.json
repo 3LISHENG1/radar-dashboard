@@ -1,0 +1,57 @@
+{
+  "type": "hot",
+  "meta": {
+    "title": "7天热门产品",
+    "period": "近7天 · 字号随热度加权，点击可穿透推文",
+    "updated": "2026-11-29 22:10"
+  },
+  "stats": [
+    { "label": "追踪高价值领域博主", "value": "296", "unit": "位", "icon": "user", "sub": "覆盖 12 个 AI 赛道" },
+    { "label": "24H 抓取推文 / 线报", "value": "2,617", "unit": "条", "icon": "bolt", "sub": "有效 <span class=\"hl\">1,689</span> · 解析 <span class=\"hl\">943</span>" },
+    { "label": "羊毛与空投早期线索", "value": "471", "unit": "个", "icon": "target", "sub": "其中高价值 38 条" },
+    { "label": "全网7天推文总曝光量", "value": "9978.2", "unit": "万", "icon": "eye", "sub": "环比 <span class=\"hl\">+12.4%</span>" }
+  ],
+  "words": [
+    { "text": "DeepSeek", "weight": 96 },
+    { "text": "Claude", "weight": 100 },
+    { "text": "Grok", "weight": 84 },
+    { "text": "Codex", "weight": 78 },
+    { "text": "ChatGPT", "weight": 70 },
+    { "text": "Gemini", "weight": 66 },
+    { "text": "Cursor", "weight": 58 },
+    { "text": "MCP", "weight": 56 },
+    { "text": "Muse", "weight": 52 },
+    { "text": "MiniMax", "weight": 50 },
+    { "text": "Claude Opus", "weight": 64 },
+    { "text": "Obsidian", "weight": 40 },
+    { "text": "article2media", "weight": 40 },
+    { "text": "GPT-6", "weight": 44 },
+    { "text": "GIF Factory", "weight": 34 },
+    { "text": "GPT-Image", "weight": 36 },
+    { "text": "Seedance", "weight": 32 },
+    { "text": "Qwen", "weight": 34 },
+    { "text": "Kimi", "weight": 30 },
+    { "text": "GLM", "weight": 30 },
+    { "text": "BLA", "weight": 26 },
+    { "text": "Hermes Agent", "weight": 30 },
+    { "text": "FOMO", "weight": 24 },
+    { "text": "Polywarkt", "weight": 22 },
+    { "text": "Paperclip", "weight": 20 },
+    { "text": "iLang", "weight": 22 },
+    { "text": "LLM CLI", "weight": 26 },
+    { "text": "WorkBuddy", "weight": 24 },
+    { "text": "Monica", "weight": 26 },
+    { "text": "Flash", "weight": 30 },
+    { "text": "Codex CLI", "weight": 28 },
+    { "text": "WeaRed", "weight": 18 },
+    { "text": "Ollama", "weight": 32 }
+  ],
+  "ranking": [
+    { "rank": 1, "name": "Claude", "tag": "大语言模型", "desc": "Anthropic 旗舰大模型，长文本与编程能力见长", "mentions": 1018 },
+    { "rank": 2, "name": "Grok", "tag": "多模态 AI", "desc": "xAI 旗下，具备实时信息检索与多模态能力", "mentions": 801 },
+    { "rank": 3, "name": "Codex", "tag": "AI 代码生成", "desc": "代码生成与自动补全的 AI 编程代理", "mentions": 411 },
+    { "rank": 4, "name": "ChatGPT", "tag": "效率应用", "desc": "OpenAI 旗下对话式通用智能助手", "mentions": 307 },
+    { "rank": 5, "name": "DeepSeek", "tag": "大语言模型", "desc": "开源高性价比推理能力，广受开发者关注", "mentions": 305 },
+    { "rank": 6, "name": "Ollama", "tag": "大语言模型", "desc": "本地一键部署开源大模型的运行框架", "mentions": 102 }
+  ]
+}

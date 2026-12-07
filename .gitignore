@@ -1,0 +1,19 @@
+# 生成的看板与取数产物（含本地数据/日志，不入库）
+radar-output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
+
+# 本地配置里的代理等敏感项如需保密，可改为提交 config.example.json

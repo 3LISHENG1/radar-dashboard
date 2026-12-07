@@ -1,0 +1,513 @@
+[
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Google Gemini API / AI Studio 免费层",
+    "value": "免费",
+    "value_label": "长期免费层·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://ai.google.dev/",
+    "desc": "Google AI Studio 直接拿 API Key，Gemini 系列有长期免费层，按模型有每分钟/每日请求上限，适合开发和测试。",
+    "conditions": "Google 账号即可，无需绑卡；免费层有速率与用量限制。",
+    "warning": "海外服务，本机需具备访问 Google 的网络条件。",
+    "featured": true
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "推荐",
+      "国内可领",
+      "免外币卡",
+      "限时活动"
+    ],
+    "title": "硅基流动 SiliconFlow：新用户赠额 + 免费模型",
+    "value": "¥14",
+    "value_label": "新用户赠额·以官网为准",
+    "region": "中国",
+    "deadline": "限时活动",
+    "url": "https://siliconflow.cn/",
+    "desc": "注册送新用户赠额（常见为 ¥14 左右），并有 Qwen / DeepSeek / GLM 等多个开源模型可免费调用，注册完就能直接拿来跑推理，是最好上手的国内羊毛之一。",
+    "conditions": "手机号注册即可，无需外币信用卡；赠送金额与免费模型列表以官网活动页为准。",
+    "warning": "赠送金额、免费模型清单随活动调整，以控制台显示为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "国内可领",
+      "需实名",
+      "限时活动"
+    ],
+    "title": "阿里云百炼 / 通义千问 Qwen 免费额度",
+    "value": "百万 tokens 级",
+    "value_label": "新用户·按模型发放",
+    "region": "中国",
+    "deadline": "限时活动",
+    "url": "https://bailian.console.aliyun.com/",
+    "desc": "新用户可领 Qwen 系列（Qwen-Max / Plus / Turbo / VL 等）的免费调用额度，按模型分别发放，可直接接入 OpenAI 兼容接口。",
+    "conditions": "阿里云账号 + 实名认证；各模型额度有期限与用量上限，登录控制台即可领取。",
+    "warning": "额度按模型发放、限时限量，以百炼控制台为准。"
+  },
+  {
+    "category": "AI · 免费模型",
+    "tags": [
+      "国内可领",
+      "需实名",
+      "限时活动"
+    ],
+    "title": "智谱 GLM 开放平台：GLM-Flash 免费 + 新用户额度",
+    "value": "免费",
+    "value_label": "GLM-Flash 等免费模型",
+    "region": "中国",
+    "deadline": "长期",
+    "url": "https://open.bigmodel.cn/",
+    "desc": "GLM-4-Flash 等小模型长期免费调用，开放平台对新用户另有体验额度，可调 GLM 系列（含视觉/推理模型）。",
+    "conditions": "注册实名即可；免费模型有并发/速率限制，新用户额度以官网为准。",
+    "warning": "免费模型名单与体验额度会调整，以开放平台为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "DeepSeek 开放平台：超低价 API + 新用户赠额",
+    "value": "",
+    "region": "中国 / 全球",
+    "deadline": "未公布",
+    "url": "https://platform.deepseek.com/",
+    "desc": "API 单价极低，新用户经常能拿到赠送额度先免费用，支持 deepseek-chat 与 deepseek-reasoner 推理模型。",
+    "conditions": "手机号/邮箱注册获取 API Key；赠送额度以官网/控制台为准。",
+    "warning": "赠额政策不固定，以官网为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "月之暗面 Kimi（Moonshot）新用户额度",
+    "value": "",
+    "region": "中国",
+    "deadline": "未公布",
+    "url": "https://platform.moonshot.cn/",
+    "desc": "开放平台新用户常见赠送额度，可调用 Kimi 系列长上下文模型，适合喂长文档做总结。",
+    "conditions": "注册获取 API Key；是否赠额与金额以官网为准。",
+    "warning": "赠送策略可能调整。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "MiniMax 开放平台：新用户体验额度",
+    "value": "",
+    "region": "中国",
+    "deadline": "未公布",
+    "url": "https://platform.minimaxi.com/",
+    "desc": "新用户注册赠体验额度，可调文本、语音（TTS/ASR）、视频等多模态模型。",
+    "conditions": "注册即可；额度以控制台为准。",
+    "warning": "额度与可用模型以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "国内可领",
+      "需实名"
+    ],
+    "title": "百度千帆 / 文心 ERNIE 免费模型",
+    "value": "免费",
+    "value_label": "ERNIE-Speed/Lite 等",
+    "region": "中国",
+    "deadline": "长期",
+    "url": "https://qianfan.baidubce.com/",
+    "desc": "ERNIE-Speed / Lite 等模型长期免费，新用户另有体验额度，可调文心系列与第三方模型。",
+    "conditions": "百度智能云账号 + 实名认证；免费模型有速率限制。",
+    "warning": "免费模型名单以千帆控制台为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "国内可领",
+      "需实名"
+    ],
+    "title": "腾讯混元 Hunyuan 免费额度",
+    "value": "免费",
+    "value_label": "hunyuan-lite 等",
+    "region": "中国",
+    "deadline": "长期",
+    "url": "https://cloud.tencent.com/product/hunyuan",
+    "desc": "混元部分轻量模型（如 hunyuan-lite）提供免费额度，新用户另有体验包，可接入腾讯云 API。",
+    "conditions": "腾讯云账号 + 实名；免费额度以控制台为准。",
+    "warning": "免费模型与额度以腾讯云为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "国内可领",
+      "需实名"
+    ],
+    "title": "讯飞星火 Spark Lite 免费额度",
+    "value": "免费",
+    "value_label": "Spark Lite 等",
+    "region": "中国",
+    "deadline": "长期",
+    "url": "https://xfyun.cn/",
+    "desc": "星火 Lite 等模型提供免费调用额度，新用户另有体验包，可调文本与部分多模态能力。",
+    "conditions": "注册实名；免费额度有速率与用量限制。",
+    "warning": "额度以讯飞开放平台为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Groq 免费 API 层（超高速推理）",
+    "value": "免费",
+    "value_label": "长期免费层·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://console.groq.com/",
+    "desc": "免费 API 层，超高速调用 Llama / Qwen / Mixtral 等开源模型，延迟极低，适合做实时应用。",
+    "conditions": "邮箱注册获取 API Key，无需绑卡；有速率限制。",
+    "warning": "免费层限速，海外服务需可访问。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Mistral AI（La Plateforme）免费实验层",
+    "value": "免费",
+    "value_label": "Experiment 免费层",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://console.mistral.ai/",
+    "desc": "免费实验层可调用 Mistral 系列模型（含小模型与 Embedding），适合尝鲜与原型。",
+    "conditions": "注册获取 API Key；免费层有限速。",
+    "warning": "海外服务，免费层政策以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Cohere 免费试用 API Key",
+    "value": "免费 Key",
+    "value_label": "Trial Key·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://cohere.com/",
+    "desc": "注册即得免费试用 API Key，可体验 Command 文本生成、Embed 向量与 Rerank 重排模型。",
+    "conditions": "注册即可获取 Trial Key；有速率/用量上限。",
+    "warning": "Trial Key 限速与可用模型以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "GitHub Models 免费层",
+    "value": "免费",
+    "value_label": "长期免费层·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://github.com/marketplace/models",
+    "desc": "GitHub 账号即可免费调用 GPT、Llama、Phi、Mistral 等多种模型做原型验证，统一 OpenAI 风格接口。",
+    "conditions": "需 GitHub 账号；免费层有速率/用量限制。",
+    "warning": "可用模型与额度以 GitHub 为准。"
+  },
+  {
+    "category": "AI · 免费模型",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "OpenRouter 免费模型（/free 后缀）",
+    "value": "多个 $0 模型",
+    "value_label": "0 成本·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://openrouter.ai/",
+    "desc": "聚合数百个模型，标注 /free 的模型可 0 成本调用（含多种开源与部分旗舰模型），一个 Key 通吃。",
+    "conditions": "注册获取 Key；免费模型有每日请求上限。",
+    "warning": "免费模型名单常变，以官网标注为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Hugging Face 免费额度（Inference Providers）",
+    "value": "免费",
+    "value_label": "每月免费额度",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://huggingface.co/pricing",
+    "desc": "免费账号可用 Inference Providers 每月额度与 Spaces，调用海量开源模型（文本/图像/语音）。",
+    "conditions": "注册即可；免费额度按月重置，有速率限制。",
+    "warning": "额度按月调整，以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Cloudflare Workers AI 每日免费额度",
+    "value": "免费",
+    "value_label": "每日 Neurons 额度",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://developers.cloudflare.com/workers-ai/",
+    "desc": "每天一定免费推理额度（Neurons），可调多种开源模型，适合部署到边缘跑小模型。",
+    "conditions": "Cloudflare 账号；每日额度有上限。",
+    "warning": "免费额度按天计算，以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Cerebras 免费推理层",
+    "value": "免费",
+    "value_label": "长期免费层·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://cloud.cerebras.ai/",
+    "desc": "免费层可超高速调用 Llama 等模型，每日有 token 上限，速度极快。",
+    "conditions": "注册获取 Key；免费层限量。",
+    "warning": "海外服务，额度以官网为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "全球"
+    ],
+    "title": "Together AI 新用户试用额度",
+    "value": "$1",
+    "value_label": "新用户·以官网为准",
+    "region": "全球",
+    "deadline": "未公布",
+    "url": "https://www.together.ai/",
+    "desc": "新账号赠少量试用额度，可调 200+ 开源模型推理与微调。",
+    "conditions": "新账号注册；额度与政策可能调整。",
+    "warning": "赠送金额以官网为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "全球"
+    ],
+    "title": "Fireworks AI 新用户试用额度",
+    "value": "$1",
+    "value_label": "新用户·以官网为准",
+    "region": "全球",
+    "deadline": "未公布",
+    "url": "https://fireworks.ai/",
+    "desc": "新账号赠少量额度，用于调用其托管的高速推理模型。",
+    "conditions": "新账号注册；额度以官方为准。",
+    "warning": "赠送金额以官网为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡",
+      "限时活动"
+    ],
+    "title": "火山方舟 / 豆包 Doubao 新用户免费 tokens",
+    "value": "免费 tokens",
+    "value_label": "新用户·按模型发放",
+    "region": "中国",
+    "deadline": "限时活动",
+    "url": "https://www.volcengine.com/product/ark",
+    "desc": "火山引擎方舟平台为豆包（Doubao）系列模型发放新用户免费调用 tokens，可在控制台开通后直接调 API。",
+    "conditions": "火山引擎账号 + 实名；免费额度按模型/活动发放。",
+    "warning": "额度与活动周期以方舟控制台为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "魔搭 ModelScope 每日免费推理额度",
+    "value": "每日免费",
+    "value_label": "免费 API-Inference",
+    "region": "中国",
+    "deadline": "长期",
+    "url": "https://modelscope.cn/",
+    "desc": "阿里魔搭社区提供每日免费推理调用额度，可直接在线跑 Qwen 等大量开源模型，也可下载权重本地部署。",
+    "conditions": "注册即可；免费额度按日重置，有并发限制。",
+    "warning": "每日额度以魔搭社区为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "阶跃星辰 StepFun 新用户额度",
+    "value": "",
+    "region": "中国",
+    "deadline": "未公布",
+    "url": "https://platform.stepfun.com/",
+    "desc": "开放平台新用户赠送体验额度，可调 Step 系列文本与多模态模型。",
+    "conditions": "注册获取 API Key；额度以官网为准。",
+    "warning": "赠送额度以官网为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "商汤日日新 SenseNova 新用户额度",
+    "value": "",
+    "region": "中国",
+    "deadline": "未公布",
+    "url": "https://platform.sensenova.cn/",
+    "desc": "商汤日日新开放平台为新用户提供体验额度，可调日日新系列语言与多模态模型。",
+    "conditions": "注册实名；额度以平台为准。",
+    "warning": "赠送额度以官网为准。"
+  },
+  {
+    "category": "AI · 新用户赠额",
+    "tags": [
+      "国内可领",
+      "免外币卡"
+    ],
+    "title": "零一万物 Yi 开放平台新用户额度",
+    "value": "",
+    "region": "中国",
+    "deadline": "未公布",
+    "url": "https://platform.lingyiwanwu.com/",
+    "desc": "零一万物开放平台为新用户发放体验额度，可调 Yi 系列开源模型。",
+    "conditions": "注册获取 API Key；额度以官网为准。",
+    "warning": "赠送额度以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "NVIDIA NIM 免费 API credits",
+    "value": "免费 credits",
+    "value_label": "注册赠送·以官网为准",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://build.nvidia.com/",
+    "desc": "NVIDIA 在 build.nvidia.com 提供免费 API credits，可调大量开源模型（Llama、Mistral、Nemotron 等）做原型。",
+    "conditions": "注册 NVIDIA 账号获取 API Key；免费额度有限。",
+    "warning": "海外服务，额度以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "SambaNova 免费推理层",
+    "value": "免费",
+    "value_label": "长期免费层·限速",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://cloud.sambanova.ai/",
+    "desc": "免费 API 额度，高速调用 Llama 等模型，延迟低，适合做对话与原型。",
+    "conditions": "注册获取 Key；免费层有速率限制。",
+    "warning": "海外服务，额度以官网为准。"
+  },
+  {
+    "category": "AI · 免费模型",
+    "tags": [
+      "免信用卡",
+      "本地",
+      "无限"
+    ],
+    "title": "Ollama 本地免费跑开源模型",
+    "value": "免费",
+    "value_label": "本地运行·无 API 费用",
+    "region": "本地",
+    "deadline": "长期",
+    "url": "https://ollama.com/",
+    "desc": "一行命令即可在本地跑 Llama、Qwen、DeepSeek 等开源模型，完全免费、无令牌费用、数据不出本机。",
+    "conditions": "需本机算力（显存/内存）；模型能力受硬件限制。",
+    "warning": "本地运行消耗电费与硬件，非云 API。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "GitHub Copilot Free（每月免费补全）",
+    "value": "免费",
+    "value_label": "每月 2000 次补全·以官网为准",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://github.com/features/copilot",
+    "desc": "GitHub Copilot 免费版：每月一定次数的代码补全与对话额度，绑定 GitHub 账号即可在 VS Code 里用。",
+    "conditions": "GitHub 账号；免费版有每月用量上限。",
+    "warning": "免费版次数以 GitHub 页面为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Cursor Free（每月免费补全）",
+    "value": "免费",
+    "value_label": "每月 2000 次补全·以官网为准",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://cursor.com/",
+    "desc": "Cursor 免费版每月提供一定次数的 AI 补全与慢速高级请求，适合体验 AI 编程。",
+    "conditions": "注册即可；免费版有每月额度。",
+    "warning": "免费额度以 Cursor 官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "ChatGPT 免费层",
+    "value": "免费",
+    "value_label": "免费使用部分模型",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://chat.openai.com/",
+    "desc": "ChatGPT 免费版可直接使用部分 GPT 模型与功能，日常问答、写作、代码够用，无需付费。",
+    "conditions": "注册账号；免费层有模型/功能与频率限制。",
+    "warning": "海外服务，需可访问；功能以官网为准。"
+  },
+  {
+    "category": "AI · 免费层",
+    "tags": [
+      "免信用卡",
+      "全球"
+    ],
+    "title": "Claude 免费层",
+    "value": "免费",
+    "value_label": "每日免费消息额度",
+    "region": "全球",
+    "deadline": "长期",
+    "url": "https://claude.ai/",
+    "desc": "Claude 网页版提供免费层，每日一定消息额度，写作、分析、长文档阅读都能免费用。",
+    "conditions": "注册账号；免费层有每日额度限制。",
+    "warning": "海外服务，需可访问；额度以官网为准。"
+  }
+]

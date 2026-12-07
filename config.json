@@ -1,0 +1,21 @@
+{
+  "_说明": "定时刷新配置。每个 board：pre_command=取数命令（{python} 会替换为当前解释器路径），input=数据文件，template=hot/intel，output=产物。csv/xlsx 会自动经 normalize.py 归一化；json 视为已符合 references/data-schema.md。proxy 填 HTTP 代理（如 http://127.0.0.1:7890）用于访问境外源（HN）；留空则用系统/环境代理。",
+  "proxy": "",
+  "hot_source": "bing",
+  "boards": [
+    {
+      "name": "hot",
+      "template": "hot",
+      "pre_command": "{python} scripts/fetch.py --kind hot --out radar-output/raw-hot.json",
+      "input": "radar-output/raw-hot.json",
+      "output": "radar-output/hot.html"
+    },
+    {
+      "name": "intel",
+      "template": "intel",
+      "pre_command": "{python} scripts/fetch.py --kind intel --out radar-output/raw-intel.json",
+      "input": "radar-output/raw-intel.json",
+      "output": "radar-output/intel.html"
+    }
+  ]
+}

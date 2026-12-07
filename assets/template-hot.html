@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热点雷达</title>
+<style>
+{{STYLES}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1 id="page-title">热点雷达</h1>
+      <span class="page-sub" id="page-sub"></span>
+    </div>
+    <div class="page-actions">
+      <button class="ghost-btn" id="reshuffle">⟳ 重新排版</button>
+    </div>
+  </header>
+
+  <section class="stat-row" id="stat-row"></section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h2><span class="em">☁</span> <span id="cloud-title">7天热门产品词云</span></h2>
+        <span class="panel-sub" id="cloud-sub">字号随加权 · 点击搜索</span>
+      </div>
+      <div class="cloud-wrap">
+        <canvas id="cloud"></canvas>
+        <div class="cloud-fallback" id="cloud-fallback"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2><span class="em">🔥</span> <span id="rank-title">7天热门产品榜</span></h2>
+        <span class="panel-sub" id="rank-sub"></span>
+      </div>
+      <ol class="rank-list" id="rank-list"></ol>
+    </div>
+  </section>
+
+  <footer class="page-foot" id="page-foot"></footer>
+</div>
+
+<script id="radar-data" type="application/json">{{DATA}}</script>
+<script>
+{{WORDCLOUD_JS}}
+</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('radar-data').textContent || '{}');
+  var meta = DATA.meta || {};
+  document.getElementById('page-title').textContent = meta.title || '热点雷达';
+  document.getElementById('page-sub').textContent = meta.period ? ('· ' + meta.period) : '';
+  var foot = '';
+  if (meta.updated) foot += '数据更新时间：' + meta.updated;
+  if (meta.footer) foot += (foot ? '<br>' : '') + '<span class="brandline">' + meta.footer + '</span>';
+  document.getElementById('page-foot').innerHTML = foot;
+
+  var ICONS = {
+    user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    bolt:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    dollar:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3 12 3S7 4.6 7 6.5 9.2 10 12 10s5 1.6 5 3.5S14.8 17 12 17s-5-1.6-5-3.5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    star:'<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 18.8 6.2 21l1.1-6.5L2.6 9.8l6.5-.9z"/>',
+    bookmark:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>',
+    trend:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>'
+  };
+  function icon(name) {
+    var p = ICONS[name] || ICONS.star;
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  }
+
+  // ---- 统计卡 ----
+  var statRow = document.getElementById('stat-row');
+  (DATA.stats || []).forEach(function (s) {
+    var el = document.createElement('div');
+    el.className = 'stat-card';
+    el.innerHTML =
+      '<div class="stat-top">' + icon(s.icon) + '<span>' + (s.label || '') + '</span></div>' +
+      '<div class="stat-value">' + (s.value != null ? s.value : '') +
+        (s.unit ? '<span class="unit">' + s.unit + '</span>' : '') + '</div>' +
+      (s.sub ? '<div class="stat-sub">' + s.sub + '</div>' : '');
+    statRow.appendChild(el);
+  });
+
+  // ---- 词云 ----
+  var canvas = document.getElementById('cloud');
+  function openSearch(q) {
+    if (!q) return;
+    window.open('https://cn.bing.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+  }
+  function drawCloud() {
+    var ok = false;
+    try { ok = window.renderWordCloud(canvas, DATA.words || [], { maxWords: 64 }); } catch (e) { ok = false; }
+    var fb = document.getElementById('cloud-fallback');
+    if (!ok) {
+      fb.innerHTML = '';
+      var ws = (DATA.words || []).slice(0, 40);
+      var mx = Math.max.apply(null, ws.map(function (w) { return w.weight || 1; }));
+      ws.forEach(function (w) {
+        var sp = document.createElement('span');
+        var t = (w.weight || 1) / (mx || 1);
+        sp.textContent = w.text;
+        sp.style.fontSize = Math.round(13 + t * 30) + 'px';
+        sp.style.color = w.color || 'hsl(' + Math.round(t * 260) + ',70%,72%)';
+        sp.style.cursor = 'pointer';
+        sp.title = '点击搜索 ' + w.text;
+        sp.addEventListener('click', function () { openSearch(w.text); });
+        fb.appendChild(sp);
+      });
+    } else {
+      fb.innerHTML = '';
+    }
+  }
+  drawCloud();
+  canvas.style.cursor = 'pointer';
+  canvas.title = '点击搜索该词';
+  canvas.addEventListener('click', function (e) {
+    var lay = canvas._wordLayout || [];
+    for (var i = lay.length - 1; i >= 0; i--) {
+      var r = lay[i];
+      if (e.offsetX >= r.x && e.offsetX <= r.x + r.w &&
+          e.offsetY >= r.y && e.offsetY <= r.y + r.h) {
+        openSearch(r.text);
+        return;
+      }
+    }
+  });
+  document.getElementById('reshuffle').addEventListener('click', drawCloud);
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawCloud, 200); });
+
+  // ---- 排行榜 ----
+  var rl = document.getElementById('rank-list');
+  if ((DATA.ranking || []).length) {
+    document.getElementById('rank-sub').textContent = '点击产品可搜索';
+  }
+  (DATA.ranking || []).forEach(function (r, i) {
+    var li = document.createElement('li');
+    li.className = 'rank-item';
+    var rank = r.rank != null ? r.rank : (i + 1);
+    li.innerHTML =
+      '<span class="rank-badge">' + rank + '</span>' +
+      '<div class="rank-body">' +
+        '<div class="rank-name-row"><span class="rank-name">' + (r.name || '') + '</span>' +
+          (r.tag ? '<span class="tag-pill">' + r.tag + '</span>' : '') +
+          '<span style="color:var(--muted-2);font-size:11px;margin-left:2px">↗</span></div>' +
+        (r.desc ? '<div class="rank-desc">' + r.desc + '</div>' : '') +
+      '</div>' +
+      '<div class="rank-count"><b>' + (r.mentions != null ? r.mentions.toLocaleString() : '') + '</b>' +
+        '<span class="u"> ' + ((DATA.meta && DATA.meta.mention_label) ? DATA.meta.mention_label : '次提及') + '</span></div>';
+    li.style.cursor = 'pointer';
+    li.title = '点击搜索 ' + (r.name || '');
+    li.addEventListener('click', function () { openSearch(r.name); });
+    rl.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情报雷达</title>
+<style>
+{{STYLES}}
+/* 详情弹层 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.64);backdrop-filter:blur(3px);z-index:60;
+  display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-mask[hidden]{display:none}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;width:100%;max-width:640px;
+  max-height:82vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.modal-head{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 10px}
+.modal-title{font-size:17px;font-weight:700;line-height:1.45;flex:1}
+.modal-x{background:none;border:0;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:0 2px}
+.modal-x:hover{color:var(--text)}
+.modal-body{padding:0 20px 6px;overflow:auto;font-size:13.5px;line-height:1.75;color:var(--text)}
+.modal-body .row{margin-bottom:9px}
+.modal-body .k{color:var(--muted-2);margin-right:8px;white-space:nowrap}
+.modal-foot{display:flex;gap:8px;padding:12px 20px 18px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <div class="brand">
+      <span class="brand-dot" id="brand-dot"></span>
+      <h1 id="page-title">情报雷达</h1>
+      <span class="page-sub" id="page-sub"></span>
+    </div>
+    <div class="page-actions">
+      <button class="ghost-btn" id="rescan">⟳ 立即扫描</button>
+    </div>
+  </header>
+
+  <section class="stat-row" id="stat-row"></section>
+  <div id="spotlight-slot"></div>
+  <div class="chip-row" id="chip-row"></div>
+  <div class="intel-list" id="intel-list"></div>
+  <footer class="page-foot" id="page-foot"></footer>
+</div>
+
+<div class="modal-mask" id="modal-mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-x" id="modal-x" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <a class="btn primary" id="modal-link" href="#" target="_blank" rel="noopener">去官网领取 ↗</a>
+      <button class="btn ghost" id="modal-copy">复制链接</button>
+      <button class="btn ghost" id="modal-close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script id="radar-data" type="application/json">{{DATA}}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('radar-data').textContent || '{}');
+  var meta = DATA.meta || {};
+  document.getElementById('page-title').textContent = meta.title || '情报雷达';
+  document.getElementById('page-sub').textContent = meta.scan_interval ? ('· ' + meta.scan_interval) : '';
+  if (meta.updated) document.getElementById('page-foot').innerHTML =
+    '上次扫描：' + meta.updated + (meta.footer ? '<br><span class="brandline">' + meta.footer + '</span>' : '');
+
+  var ICONS = {
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    dollar:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3 12 3S7 4.6 7 6.5 9.2 10 12 10s5 1.6 5 3.5S14.8 17 12 17s-5-1.6-5-3.5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bookmark:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>',
+    star:'<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 18.8 6.2 21l1.1-6.5L2.6 9.8l6.5-.9z"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+  };
+  function icon(n){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||ICONS.star)+'</svg>';}
+
+  // 统计卡
+  var sr = document.getElementById('stat-row');
+  (DATA.stats || []).forEach(function (s) {
+    var el = document.createElement('div');
+    el.className = 'stat-card';
+    el.innerHTML = '<div class="stat-top">' + icon(s.icon) + '<span>' + (s.label||'') + '</span></div>' +
+      '<div class="stat-value">' + (s.value!=null?s.value:'') + (s.unit?'<span class="unit">'+s.unit+'</span>':'') + '</div>' +
+      (s.sub?'<div class="stat-sub">'+s.sub+'</div>':'');
+    sr.appendChild(el);
+  });
+
+  // 置顶情报
+  var sp = DATA.spotlight || {};
+  if (sp.title) {
+    var bcls = /核实/.test(sp.badge||'') ? 'amber' : 'green';
+    document.getElementById('spotlight-slot').innerHTML =
+      '<div class="spotlight"><div class="spotlight-top">' +
+        '<span class="spotlight-title">' + sp.title + '</span>' +
+        (sp.badge ? '<span class="badge '+bcls+'">★ ' + sp.badge + '</span>' : '') +
+        (sp.source ? '<span class="page-sub">· ' + sp.source + '</span>' : '') +
+      '</div>' +
+      (sp.value ? '<div style="margin-bottom:6px;color:var(--muted)">价值 <span class="spotlight-value">' + sp.value + '</span></div>' : '') +
+      (sp.desc ? '<div class="spotlight-desc">' + sp.desc + '</div>' : '') + '</div>';
+  }
+
+  // 工具
+  function badgeClass(t){
+    if(/验证|可达/.test(t)) return 'green';
+    if(/推荐/.test(t)) return 'green';
+    if(/核实|待核/.test(t)) return 'amber';
+    if(/免费|试用/.test(t)) return 'blue';
+    if(/领取|已领|已收藏/.test(t)) return 'gray';
+    return 'purple';
+  }
+  function catClass(cat){
+    cat = cat||'';
+    if(/AI|模型|智能|大语言/.test(cat)) return 'cat-ai';
+    if(/VPS|云|服务|主机|域名|服务器/.test(cat)) return 'cat-vps';
+    if(/软件|工具|SaaS|应用/.test(cat)) return 'cat-soft';
+    return '';
+  }
+  function numVal(v){ var n = parseFloat(String(v||'').replace(/[^0-9.]/g,'')); return isNaN(n)?-1:n; }
+  function escapeHtml(s){
+    return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  function openDetail(it){
+    document.getElementById('modal-title').textContent = it.title || '详情';
+    var rows = [];
+    if(it.category) rows.push(['分类', it.category]);
+    if(it.value) rows.push(['额度', it.value + (it.value_label ? '（' + it.value_label + '）' : '')]);
+    if(it.region) rows.push(['地区', it.region]);
+    if(it.deadline) rows.push(['截止', it.deadline]);
+    if(it.desc) rows.push(['说明', it.desc]);
+    if(it.conditions) rows.push(['领取条件', it.conditions]);
+    if(it.warning) rows.push(['注意', it.warning]);
+    if(it.verified_at) rows.push(['官网探活', it.verified_at]);
+    document.getElementById('modal-body').innerHTML = rows.map(function(r){
+      return '<div class="row"><span class="k">' + r[0] + '</span>' + escapeHtml(r[1]) + '</div>';
+    }).join('');
+    var link = document.getElementById('modal-link');
+    link.href = it.url || '#';
+    link.style.display = it.url ? '' : 'none';
+    document.getElementById('modal-mask').hidden = false;
+  }
+  function closeDetail(){ document.getElementById('modal-mask').hidden = true; }
+  function chipMatch(item, chip){
+    if(!chip) return true;
+    if(chip==='全部' || chip==='今日最新' || chip==='价值排行') return true;
+    if(chip==='限时活动') return /限时|限期|本周|即将|截止/.test((item.deadline||'') + ' ' + (item.tags||[]).join(' '));
+    if(chip==='即将截止') return !!item.deadline && item.deadline!=='未公布';
+    if(chip==='已结束档案') return /结束/.test(item.status||'');
+    if(chip==='我的收藏') return !!item.collected;
+    var tokens = chip.replace(/专区|区/g,'').split('/').filter(Boolean);
+    var hay = (item.category||'') + ' ' + (item.tags||[]).join(' ');
+    return tokens.some(function(t){ return hay.indexOf(t) >= 0; });
+  }
+
+  var activeChip = null;
+  var items = (DATA.items || []).map(function(it){ return Object.assign({}, it); });
+
+  function renderList(){
+    var list = items.filter(function(it){ return chipMatch(it, activeChip); });
+    if(activeChip==='价值排行') list.sort(function(a,b){ return numVal(b.value)-numVal(a.value); });
+    var box = document.getElementById('intel-list');
+    box.innerHTML = '';
+    if(!list.length){ box.innerHTML = '<div class="panel" style="text-align:center;color:var(--muted-2);padding:30px">暂无符合条件的情报</div>'; return; }
+    list.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'intel-card ' + catClass(it.category);
+      var tags = (it.tags||[]).map(function(t){ return '<span class="badge '+badgeClass(t)+'">'+t+'</span>'; }).join('');
+      var metaBits = '';
+      if(it.region) metaBits += '<span>地区 <b>'+it.region+'</b></span>';
+      if(it.deadline) metaBits += '<span>截止 <b>'+it.deadline+'</b></span>';
+      if(it.verified_at) metaBits += '<span>验证 <b>'+it.verified_at+'</b></span>';
+      el.innerHTML =
+        '<div class="intel-top"><div style="min-width:0">' +
+          '<div class="intel-headline"><span class="intel-title">'+ (it.title||'') +'</span>' + tags + '</div>' +
+          (it.category ? '<span class="page-sub" style="color:var(--muted-2)">'+it.category+'</span>' : '') +
+        '</div>' +
+        (it.value ? '<div class="intel-value"><div class="num">'+it.value+'</div><div class="lbl">'+(it.value_label||'实际价值')+'</div></div>' : '') +
+        '</div>' +
+        (it.desc ? '<div class="intel-desc">'+it.desc+'</div>' : '') +
+        (metaBits ? '<div class="intel-meta">'+metaBits+'</div>' : '') +
+        (it.conditions ? '<div class="intel-meta"><span>参与条件 <b style="color:var(--muted)">'+it.conditions+'</b></span></div>' : '') +
+        (it.warning ? '<div class="intel-warn">⚠ '+it.warning+'</div>' : '') +
+        '<div class="intel-foot">' +
+          '<a class="btn primary" href="'+(it.url||'#')+'" target="_blank" rel="noopener">去官方活动页 ↗</a>' +
+          '<button class="btn ghost act-detail">详情</button>' +
+          '<button class="btn ghost act-star">'+(it.collected?'★ 已收藏':'☆ 收藏')+'</button>' +
+          '<button class="btn ghost act-ignore" style="margin-left:auto">忽略</button>' +
+        '</div>';
+      el.querySelector('.act-detail').addEventListener('click', function(){ openDetail(it); });
+      el.querySelector('.act-star').addEventListener('click', function(e){
+        it.collected = !it.collected;
+        e.target.textContent = it.collected ? '★ 已收藏' : '☆ 收藏';
+        if(activeChip==='我的收藏') renderList();
+      });
+      el.querySelector('.act-ignore').addEventListener('click', function(){
+        var idx = items.indexOf(it); if(idx>=0) items.splice(idx,1); renderList();
+      });
+      box.appendChild(el);
+    });
+  }
+
+  // 筛选 chips
+  var chips = DATA.filters && DATA.filters.length ? DATA.filters : ['今日最新','价值排行'];
+  var cr = document.getElementById('chip-row');
+  chips.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.textContent = c;
+    b.addEventListener('click', function(){
+      activeChip = (activeChip===c) ? null : c;
+      Array.prototype.forEach.call(cr.children, function(x){ x.classList.remove('active'); });
+      if(activeChip) b.classList.add('active');
+      renderList();
+    });
+    cr.appendChild(b);
+  });
+
+  renderList();
+
+  // 详情弹层：关闭 / 复制
+  document.getElementById('modal-x').addEventListener('click', closeDetail);
+  document.getElementById('modal-close').addEventListener('click', closeDetail);
+  var mask = document.getElementById('modal-mask');
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeDetail(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDetail(); });
+  document.getElementById('modal-copy').addEventListener('click', function(){
+    var btn = this, url = document.getElementById('modal-link').href;
+    function done(){ btn.textContent = '已复制 ✓'; setTimeout(function(){ btn.textContent = '复制链接'; }, 1200); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // 立即扫描 = 重新载入页面，读取最新一次自动刷新结果
+  document.getElementById('rescan').addEventListener('click', function(){
+    var t = this; t.textContent = '⟳ 载入中…';
+    setTimeout(function(){ location.reload(); }, 350);
+  });
+})();
+</script>
+</body>
+</html>
