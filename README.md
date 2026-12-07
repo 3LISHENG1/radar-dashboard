@@ -1,6 +1,6 @@
 # Radar Dashboard · AI Intelligence Boards
 
-[简体中文](README.md) | **English**
+[简体中文](README.zh.md) | **English**
 
 [![Deploy](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml/badge.svg)](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-4ade80?logo=github)](https://3LISHENG1.github.io/radar-dashboard/)
