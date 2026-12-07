@@ -4,6 +4,8 @@
 
 [![Deploy](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml/badge.svg)](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-4ade80?logo=github)](https://3LISHENG1.github.io/radar-dashboard/)
+[![GitHub stars](https://img.shields.io/github/stars/3LISHENG1/radar-dashboard?style=social)](https://github.com/3LISHENG1/radar-dashboard/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/3LISHENG1/radar-dashboard?style=social)](https://github.com/3LISHENG1/radar-dashboard/network/members)
 
 把数据渲染成**深色、单文件、自包含的 HTML 看板**。一套设计系统，两套模板：
 
@@ -17,6 +19,8 @@
 > 本项目同时是一个 [Claude Code](https://claude.com/claude-code) **Skill**：放进 `~/.claude/skills/radar-dashboard/` 后，说「生成情报看板 / 热点雷达 / 羊毛雷达」即可触发。
 
 ## 预览
+
+![演示动图](docs/screenshots/demo.gif)
 
 总览（顶部标签切换两个看板）：
 

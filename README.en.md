@@ -4,6 +4,8 @@
 
 [![Deploy](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml/badge.svg)](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-4ade80?logo=github)](https://3LISHENG1.github.io/radar-dashboard/)
+[![GitHub stars](https://img.shields.io/github/stars/3LISHENG1/radar-dashboard?style=social)](https://github.com/3LISHENG1/radar-dashboard/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/3LISHENG1/radar-dashboard?style=social)](https://github.com/3LISHENG1/radar-dashboard/network/members)
 
 Render data into **dark, single-file, self-contained HTML dashboards**. One design system, two templates:
 
@@ -19,6 +21,8 @@ It ships a **zero-dependency fetch pipeline** (Python standard library only): ho
 ## Live Demo
 
 👉 **https://3LISHENG1.github.io/radar-dashboard/**
+
+![demo](docs/screenshots/demo.gif)
 
 ![overview](docs/screenshots/overview.png)
 
