@@ -1,5 +1,10 @@
 # Radar Dashboard · AI 情报看板
 
+**简体中文** | [English](README.en.md)
+
+[![Deploy](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml/badge.svg)](https://github.com/3LISHENG1/radar-dashboard/actions/workflows/pages.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-online-4ade80?logo=github)](https://3LISHENG1.github.io/radar-dashboard/)
+
 把数据渲染成**深色、单文件、自包含的 HTML 看板**。一套设计系统，两套模板：
 
 - 🔥 **热点雷达（hot）**：统计卡 + 彩色词云 + 7 天产品榜（金银铜）
@@ -113,7 +118,18 @@ powershell -NoProfile -File scripts/setup_task.ps1 -Hours 2
 powershell -NoProfile -File scripts/remove_task.ps1
 ```
 
-非 Windows 可用 cron 或 GitHub Actions 定时跑 `refresh.py`。详见 `references/automation.md`。
+非 Windows 可用 cron；本仓库还内置了 GitHub Actions（见下），不需要你的电脑在线。
+
+## 在线演示（GitHub Pages）
+
+仓库自带 `.github/workflows/pages.yml`：**每次 push、以及每 2 小时**自动执行「取数 → 渲染 → 发布」，把看板部署到 GitHub Pages：
+
+👉 **https://3LISHENG1.github.io/radar-dashboard/**
+
+- Pages 源为 **GitHub Actions**（Settings → Pages → Build and deployment → Source: **GitHub Actions**）。
+- CI 中 hot 默认改走 **Hacker News**（`RADAR_HOT_SOURCE=hn`，公开 API，境外 runner 可用）；本地仍默认 Bing。
+- 取数失败会自动回退示例数据并在页脚标注，保证页面不空。
+- 提示：GitHub 的计划任务在仓库 60 天无提交后会被自动停用，届时在 Actions 里手动 `Run workflow` 一次即可恢复。
 
 ## 已知局限
 

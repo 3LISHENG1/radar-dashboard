@@ -367,7 +367,8 @@ def main():
 
     cache_file = CACHE_DIR / f"{args.kind}.json"
     try:
-        data = fetch_hot(cfg.get("hot_source", "bing")) if args.kind == "hot" else fetch_intel()
+        hot_source = os.environ.get("RADAR_HOT_SOURCE") or cfg.get("hot_source", "bing")
+        data = fetch_hot(hot_source) if args.kind == "hot" else fetch_intel()
         try:
             cache_file.parent.mkdir(parents=True, exist_ok=True)
             cache_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -1,5 +1,6 @@
 # 生成的看板与取数产物（含本地数据/日志，不入库）
 radar-output/
+dist/
 
 # Python
 __pycache__/
